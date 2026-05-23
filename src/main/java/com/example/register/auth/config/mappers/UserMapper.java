@@ -14,6 +14,6 @@ public interface UserMapper {
 
     User findByUsername(@Param("username") String username);
 
-    int checkUserExist(@Param("username") String name , @Param("email") String email);
+    int checkEmailExist( @Param("email") String email);
 
 }

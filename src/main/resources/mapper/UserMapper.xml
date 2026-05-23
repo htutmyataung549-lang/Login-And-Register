@@ -1,28 +1,22 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="com.example.register.auth.config.mappers.UserMapper">
 
-    <!-- Get All Users -->
     <select id="getAllUsers"
             resultType="com.example.register.auth.config.entities.User">
-
         SELECT
             id,
             username,
             email,
             password
         FROM users
-
     </select>
 
-    <!-- Insert User -->
     <insert id="insertUser"
             parameterType="com.example.register.auth.config.entities.User">
-
         INSERT INTO users(
             username,
             email,
@@ -33,15 +27,11 @@
                   #{email},
                   #{password}
               )
-
     </insert>
 
-
-    <!-- Find By Username -->
     <select id="findByUsername"
             parameterType="String"
             resultType="com.example.register.auth.config.entities.User">
-
         SELECT
             id,
             username,
@@ -49,19 +39,13 @@
             password
         FROM users
         WHERE username = #{username}
-
     </select>
 
-
-    <!-- Check User Exist -->
-    <select id="checkUserExist"
+    <select id="checkEmailExist"
             resultType="int">
-
         SELECT COUNT(*)
         FROM users
-        WHERE username = #{username}
-           OR email = #{email}
-
+        WHERE email = #{email}
     </select>
 
 </mapper>
