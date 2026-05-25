@@ -13,7 +13,7 @@ import java.util.Date;
 public class JwtService {
     private final String SECRET = "mysecretkeymysecretkeymysecretkey123456";
 
-    private final long EXPIRATION_TIME = 1000 * 60 * 60;
+    private final long EXPIRATION_TIME = 1000 * 60;
 
     private Key getKey(){
         return Keys.hmacShaKeyFor(SECRET.getBytes());

@@ -1,5 +1,6 @@
 package com.example.register.auth.config.entities;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -11,9 +12,13 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 public class User {
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private UUID id;
+
     private String username;
     private String email;
     private String password;
+
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private LocalDateTime createdAt;
 }

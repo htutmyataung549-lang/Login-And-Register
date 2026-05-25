@@ -36,27 +36,48 @@ public class UserServiceImpl implements UserService {
         return "Register Success";
     }
 
-    @Override
-    public String login(String username, String password) {
+//    @Override
+//    public String login(String username, String password) {
+//
+//        User user = userMapper.findByUsername(username);
+//        if(user == null){
+//            throw  new RuntimeException("Invalid Username");
+//        }
+//
+//        boolean isMatch = passwordEncoder.matches(password,user.getPassword());
+//
+//        // Wrong password
+//        if (!isMatch) {
+//
+//            throw new RuntimeException(
+//                    "Wrong password!"
+//            );
+//        }
+//
+////        return "Login Successful! Welcome " + user.getUsername() + " 🎉";
+//        return  jwtService.generateToken(user.getUsername());
+//
+//    }
 
-        User user = userMapper.findByUsername(username);
-        if(user == null){
-            throw  new RuntimeException("Invalid Username");
-        }
+@Override
+public String login(String username, String password) {
 
-        boolean isMatch = passwordEncoder.matches(password,user.getPassword());
-
-        // Wrong password
-        if (!isMatch) {
-
-            throw new RuntimeException(
-                    "Wrong password!"
-            );
-        }
-
-//        return "Login Successful! Welcome " + user.getUsername() + " 🎉";
-        return  jwtService.generateToken(user.getUsername());
-
+    User user = userMapper.findByUsername(username);
+    if(user == null){
+        throw  new RuntimeException("Invalid Username");
     }
+
+    String cleanedRawPassword = password.trim();
+    String cleanedDbPassword = user.getPassword().trim();
+
+    boolean isMatch = passwordEncoder.matches(cleanedRawPassword, cleanedDbPassword);
+
+    // Wrong password
+    if (!isMatch) {
+        throw new RuntimeException("Wrong password!");
+    }
+
+    return jwtService.generateToken(user.getUsername());
+}
 
 }
