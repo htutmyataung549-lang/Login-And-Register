@@ -46,10 +46,17 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
-      //browser only
+      
       if (typeof window !== "undefined") {
-        localStorage.removeItem("token");
-       window.location.href = "/login?error=session_expired";
+        const currentPath = window.location.pathname;
+
+        if (currentPath !== "/login") {
+          localStorage.removeItem("token");
+          
+          if (!window.location.search.includes("error=session_expired")) {
+            window.location.href = "/login?error=session_expired";
+          }
+        }
       }
     }
     return Promise.reject(error);
